@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>여수 소제지구 우미린 방문예약</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --ink: #111827;
+    --sub: #374151;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --blue: #1d4ed8;
+    --blue-press: #1e40af;
+    --green: #0f766e;
+    --green-press: #115e59;
+    --soft: #eef4ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1220;
+      --card: #131c2e;
+      --ink: #f3f4f6;
+      --sub: #d1d5db;
+      --muted: #9ca3af;
+      --line: #24324d;
+      --soft: #172642;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    position: relative;
+    width: 100%;
+    background: #0f2e59;
+  }
+  .hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+    object-fit: cover;
+  }
+  .hero-caption {
+    position: absolute;
+    left: 12px;
+    bottom: 10px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    font-size: 13px;
+    padding: 5px 10px;
+    border-radius: 6px;
+  }
+  .content {
+    padding: 20px 18px 8px;
+  }
+  .title {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .cta-grid {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 54px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    color: #fff;
+    transition: transform 0.08s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-call { background: var(--blue); }
+  .btn-call:active { background: var(--blue-press); }
+  .btn-reserve { background: var(--green); }
+  .btn-reserve:active { background: var(--green-press); }
+
+  .direct-phone {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .direct-phone strong { color: var(--ink); font-size: 16px; }
+
+  .article {
+    margin-top: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px 18px;
+    font-size: 16px;
+    color: var(--sub);
+  }
+  .article p { margin-bottom: 14px; }
+  .article p:last-child { margin-bottom: 0; }
+  .article h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--ink);
+    margin: 18px 0 6px;
+  }
+  .article ul {
+    list-style: none;
+    margin: 8px 0 14px;
+    display: grid;
+    gap: 8px;
+  }
+  .article li {
+    padding-left: 14px;
+    position: relative;
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .article li::before {
+    content: "·";
+    position: absolute;
+    left: 2px;
+    font-weight: 800;
+    color: var(--blue);
+  }
+  .sub-note {
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .gift-box {
+    margin-top: 16px;
+    background: var(--soft);
+    border-radius: 12px;
+    padding: 13px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    text-align: center;
+  }
+
+  .legal {
+    margin-top: 16px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+  .legal strong { color: var(--ink); }
+  .notice {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--muted);
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+
+  .sticky-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--card);
+    border-top: 1px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    z-index: 20;
+  }
+  .sticky-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <img src="field-ocean.jpg" alt="여수 소제지구 중흥S-클래스 우미린 현장 바다 전망">
+      <div class="hero-caption">2026.12.26 현장 직접 촬영</div>
+    </div>
+
+    <div class="content">
+      <h1 class="title">여수 소제지구 중흥S-클래스 우미린 분양 안내</h1>
+
+      <!-- 상단 버튼 -->
+      <div class="cta-grid">
+        <a class="btn btn-call" href="tel:01064601523">📞 전화 걸기</a>
+        <a class="btn btn-reserve" href="sms:01064601523?body=%EC%97%AC%EC%88%98%20%EC%86%8C%EC%A0%9C%20%EC%9A%B0%EB%AF%B8%EB%A6%B0%20%EB%B0%A9%EB%AC%B8%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.">📅 방문 예약</a>
+      </div>
+      <div class="direct-phone">직통 문의: <strong>010-6460-1523</strong> (염창열 부장)</div>
+
+      <div class="article">
+        <p>어제 여수 소제지구 현장에 직접 다녀와서 찍은 사진입니다.</p>
+        <p>지금은 터파기와 기초 공사가 한창 진행 중인데요, 바로 앞으로 시원하게 트인 남해 바다와 윤슬이 한눈에 들어오네요.</p>
+        <p>2029년 6월 입주(A3블록 기준, A4블록 2029년 4월 예정)가 되면 이 자리가 어떻게 달라질지 핵심만 간략히 정리해 드립니다.</p>
+
+        <h3>1. 막힘없는 바다 조망</h3>
+        <p>사진처럼 바로 앞이 탁 트여 있어 계절마다 다른 여수 바다 풍경을 가까이서 누리실 수 있습니다.</p>
+
+        <h3>2. 소제수변공원과 해안 산책로</h3>
+        <p>단지 앞 소제수변공원(계획)과 소호동동다리 연장 구간(2구간 계획)이 어우러져, 집 앞에서 바로 해안가를 따라 걷는 수변 라이프가 기대됩니다.</p>
+
+        <h3>3. 새로 갖춰지는 신도시 상권·생활 인프라</h3>
+        <p>택지개발지구 안에 들어서는 대단지인 만큼 지구 내 상업·근린생활용지와 학교용지가 계획돼 있고, 소호·웅천 생활권과도 가까워 편리합니다.</p>
+
+        <h3>4. 여수~순천 고속도로 교통망 기대</h3>
+        <p>제3차 고속도로 건설계획(일반사업)에 반영된 여수~순천 고속도로 종점이 소라면 죽림리 일원으로 계획돼 있어, 순천 등 외지로 오가는 것은 물론 여수산단 방면 이동도 한층 빠르고 편리해질 것으로 기대됩니다.</p>
+
+        <h3>현재 분양 안내</h3>
+        <ul>
+          <li>전용 84㎡ 3억 9,500만 원부터 <span class="sub-note">(발코니 확장 별도, 분양가 상한제 적용)</span></li>
+          <li>입주 시까지 계약금 1,000만 원 <span class="sub-note">(총 계약금 5%, 잔액은 입금·무이자 금전소비대차 선택)</span></li>
+          <li>중도금 60% 무이자</li>
+          <li>선착순 동·호 지정 / 모델하우스 100% 사전 예약제</li>
+        </ul>
+
+        <p><strong>모델하우스 방문은 100% 예약제로, 사전에 담당자와 약속이 되어야 입장 및 상담이 가능합니다.</strong> 동·호수 잔여 현황이나 방문 예약, 자금 계획은 위·아래 전화 걸기·방문 예약 버튼으로 편하게 연락 주세요.</p>
+      </div>
+
+      <div class="legal">
+        <strong>중개사무소 법정 표시 사항</strong><br>
+        상호: 명품여운공인중개사 사무소<br>
+        대표자: 염창열 (개업공인중개사)<br>
+        개설등록번호: 46130-2018-00037<br>
+        소재지: 전라남도 여수시 신기북 3길 50 (신기동 37-8)<br>
+        연락처: 061-662-9977 / 010-6460-1523 (염창열 부장)
+        <div class="notice">
+          *수변공원·산책로·상권은 계획 기준이며 추진 과정에서 변경될 수 있습니다. 현장 사진은 2026년 12월 26일 직접 촬영했습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 하단 고정 버튼 -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <a class="btn btn-call" href="tel:01064601523">📞 전화 걸기</a>
+      <a class="btn btn-reserve" href="sms:01064601523?body=%EC%97%AC%EC%88%98%20%EC%86%8C%EC%A0%9C%20%EC%9A%B0%EB%AF%B8%EB%A6%B0%20%EB%B0%A9%EB%AC%B8%EC%98%88%EC%95%BD%20%EB%AC%B8%EC%9D%98%ED%95%A9%EB%8B%88%EB%8B%A4.">📅 방문 예약</a>
+    </div>
+  </div>
+</body>
+</html>
