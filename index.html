@@ -68,10 +68,11 @@
     padding: 20px 18px 8px;
   }
   .title {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 1.3;
+    line-height: 1.32;
+    word-break: keep-all;
     color: var(--ink);
   }
   .cta-grid {
@@ -103,10 +104,11 @@
   .direct-phone {
     margin-top: 10px;
     text-align: center;
-    font-size: 15px;
+    font-size: 14px;
+    white-space: nowrap;
     color: var(--muted);
   }
-  .direct-phone strong { color: var(--ink); font-size: 16px; }
+  .direct-phone strong { color: var(--ink); font-size: 15px; }
 
   .article {
     margin-top: 18px;
@@ -161,21 +163,17 @@
   }
 
   .legal {
-    margin-top: 16px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 16px 18px;
-    font-size: 13.5px;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-  .legal strong { color: var(--ink); }
-  .notice {
-    margin-top: 10px;
+    margin-top: 14px;
+    padding: 12px 6px 4px;
     font-size: 12.5px;
     color: var(--muted);
-    padding-top: 10px;
+    line-height: 1.7;
+  }
+  .notice {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 8px;
     border-top: 1px solid var(--line);
   }
 
@@ -206,7 +204,7 @@
     </div>
 
     <div class="content">
-      <h1 class="title">여수 소제지구 중흥S-클래스 우미린 분양 안내</h1>
+      <h1 class="title">여수 소제지구<br>중흥S-클래스 우미린<br>분양 안내</h1>
 
       <!-- 상단 버튼 -->
       <div class="cta-grid">
@@ -216,7 +214,7 @@
       <div class="direct-phone">직통 문의: <strong>010-6460-1523</strong> (염창열 부장)</div>
 
       <div class="article">
-        <p>어제 여수 소제지구 현장에 직접 다녀와서 찍은 사진입니다.</p>
+        <p>2026년 12월 26일 여수 소제지구 현장에 직접 다녀와서 찍은 사진입니다.</p>
         <p>지금은 터파기와 기초 공사가 한창 진행 중인데요, 바로 앞으로 시원하게 트인 남해 바다와 윤슬이 한눈에 들어오네요.</p>
         <p>2029년 6월 입주(A3블록 기준, A4블록 2029년 4월 예정)가 되면 이 자리가 어떻게 달라질지 핵심만 간략히 정리해 드립니다.</p>
 
@@ -244,7 +242,6 @@
       </div>
 
       <div class="legal">
-        <strong>중개사무소 법정 표시 사항</strong><br>
         상호: 명품여운공인중개사 사무소<br>
         대표자: 염창열 (개업공인중개사)<br>
         개설등록번호: 46130-2018-00037<br>
